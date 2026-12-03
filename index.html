@@ -122,18 +122,12 @@
   }
   .pubs { display: grid; gap: 22px; padding-bottom: 56px; }
   .pub {
-    display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 28px; align-items: stretch;
+    display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 28px; align-items: center;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
   }
-  .thumb {
-    position: relative; background: var(--plate); border-radius: 10px; border: 1px solid var(--line); overflow: hidden;
-    min-height: 200px;
-  }
-  .thumb img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; }
-  @media (max-width: 860px) {
-    .pub { grid-template-columns: 1fr; }
-    .thumb { aspect-ratio: 16 / 9; min-height: 0; }
-  }
+  .thumb { display: block; background: var(--plate); border-radius: 10px; border: 1px solid var(--line); overflow: hidden; }
+  .thumb img { width: 100%; height: auto; }
+  @media (max-width: 860px) { .pub { grid-template-columns: 1fr; } }
   .venue {
     display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-ink);
     background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; margin-bottom: 8px;
